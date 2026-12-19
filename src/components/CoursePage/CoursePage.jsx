@@ -24,7 +24,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-import { courses } from "../courses/CourseData";
+import { courses } from "../Courses/CourseData";
 
 // Replace with your institute's WhatsApp number.
 // Include country code without + or spaces.

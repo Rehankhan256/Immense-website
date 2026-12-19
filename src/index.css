@@ -1,12 +1,141 @@
+
 @import "tailwindcss";
+
+/* =====================================
+   UNIVERSAL THEME CONFIGURATION
+===================================== */
+
+:root {
+  --primary-bg: #d9b9f3;
+  --secondary-bg: #e8efff;
+  --tertiary-bg: #b9cbf3;
+
+  --primary: #4f46e5;
+  --secondary: #2563eb;
+
+  --heading: #0f172a;
+  --body-text: #475569;
+
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.8);
+
+  --glass-shadow: 0 10px 35px rgba(79, 70, 229, 0.08);
+}
+
+/* Register theme colors with Tailwind */
+@theme inline {
+  --color-primary-bg: var(--primary-bg);
+  --color-secondary-bg: var(--secondary-bg);
+  --color-tertiary-bg: var(--tertiary-bg);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+
+  --color-heading: var(--heading);
+  --color-body-text: var(--body-text);
+}
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  color: var(--heading);
+}
+
+/* =====================================
+   UNIVERSAL BACKGROUND
+===================================== */
+
+.theme-bg {
+  background: linear-gradient(
+    135deg,
+    var(--primary-bg),
+    var(--secondary-bg),
+    var(--tertiary-bg)
+  );
+}
+
+/* =====================================
+   GLASS CARD
+===================================== */
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(79, 70, 229, 0.13);
+}
+
+/* =====================================
+   GLASS NAVBAR
+===================================== */
+
+.glass-navbar {
+  background: rgba(232, 239, 255, 0.75);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* =====================================
+   TEXT COLORS
+===================================== */
+
+.theme-heading {
+  color: var(--heading);
+}
+
+.theme-text {
+  color: var(--primary);
+}
+
+.theme-description {
+  color: var(--body-text);
+}
+
+/* =====================================
+   GRADIENT BUTTON
+===================================== */
+
+.theme-button {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+  color: white;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.theme-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+}
+
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
 .nav-link {
   position: relative;
   cursor: pointer;
-  transition: color .3s;
+  transition: color 0.3s;
 }
 
 .nav-link::after {
@@ -16,18 +145,39 @@ html {
   bottom: -6px;
   width: 0;
   height: 2px;
-  background: #2563eb;
-  transition: width .3s;
+  background: var(--primary);
+  transition: width 0.3s;
 }
 
-.nav-link:hover::after {
-  width: 100%;
-}
-
+.nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
 }
 
 .nav-link.active {
-  color: #2563eb;
+  color: var(--primary);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .glass-card {
+    border-radius: 18px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

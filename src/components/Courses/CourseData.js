@@ -1,21 +1,20 @@
-import {
-  Languages,
-  MessageCircle,
-  Monitor,
-  Calculator,
-} from "lucide-react";
+
+import basicEnglish from "../../assets/basicEnglish.jpeg";
+import advancedEnglish from "../../assets/advanceEnglish.jpeg";
+import officeAutomation from "../../assets/officeAutomation.jpeg";
+import tallyPrime from "../../assets/tallyPrime.jpeg";
 
 export const courses = [
   {
     id: 1,
-    icon: Languages,
     title: "Basic English",
     duration: "45 days",
     level: "Beginner",
+    category: "English",
     description:
       "Build confidence in grammar, vocabulary, reading, writing, and daily conversations.",
-    color: "bg-blue-100 text-blue-600",
-    options : [
+    image: basicEnglish,
+    options: [
       "Sentence Formation Skills",
       "Accuracy in English Grammar",
       "Speaking Practice & Exercises",
@@ -26,61 +25,61 @@ export const courses = [
   },
   {
     id: 2,
-    icon: MessageCircle,
     title: "Advanced English Speaking",
     duration: "2 Months",
     level: "Advanced",
+    category: "English",
     description:
       "Improve fluency, pronunciation, interview skills, public speaking, and personality development.",
-    color: "bg-green-100 text-green-600",
-    options : [
-      " Improve Listening Skills",
+    image: advancedEnglish,
+    options: [
+      "Improve Listening Skills",
       "Role Play Sessions",
       "Remove Hesitation while speaking",
-      "Golden Rules of Presentation",
+      "Presentation Skills",
       "Leadership Development",
       "Public Speaking",
       "Real-Life Conversations",
       "Practical Enhancement",
       "Art of Living Skills",
       "Financial Literacy Basics",
-    ]
+    ],
   },
   {
     id: 3,
-    icon: Monitor,
-    title: "Office Automation[Professional]",
+    title: "Office Automation [Professional]",
     duration: "2 Months",
     level: "Beginner",
+    category: "Computer",
     description:
       "Learn Windows, MS Word, Excel, PowerPoint, Internet, Email, and typing skills.",
-    color: "bg-purple-100 text-purple-600",
-    options : [
+    image: officeAutomation,
+    options: [
       "Computer Office Automation",
       "Basic Computer for Kids",
-      " Smart Accounting",
+      "Smart Accounting",
       "Graphics Designing",
       "Full MIS (For Office Use Only)",
-    ]
+    ],
   },
   {
     id: 4,
-    icon: Calculator,
     title: "Tally Prime",
     duration: "2 Months",
     level: "Professional",
+    category: "Accounting",
     description:
       "Master Tally Prime, GST, accounting, inventory management, and business reporting.",
-    color: "bg-orange-100 text-orange-600",
-    options : [
+    image: tallyPrime,
+    options: [
       "Company Creation",
-      "Ledge Creation",
-      "Sales and Purches Entry",
+      "Ledger Creation",
+      "Sales and Purchase Entry",
       "Assets Entry Creation",
       "GST Tax Entry",
       "TDS Tax Entry",
       "Salary Sheet Entry Creation",
-      "Item Sales and Purches Entry"
-    ]
+      "Item Sales and Purchase Entry",
+    ],
   },
 ];

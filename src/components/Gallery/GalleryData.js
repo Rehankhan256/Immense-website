@@ -1,39 +1,64 @@
-import classroom from "../../assets/classroom1.jpg";
-import computerLab from "../../assets/classroom2.jpg";
-import englishClass from "../../assets/classroom3.jpg";
-import seminar from "../../assets/classroom4.jpg";
-import award from "../../assets/classroom5.jpeg";
+
 import event from "../../assets/classroom6.jpeg";
+
+// Special Session Images
+const specialSessionImages = Object.values(
+  import.meta.glob(
+    "../../assets/special-session/*.{jpg,jpeg,png,webp}",
+    {
+      eager: true,
+      import: "default",
+    }
+  )
+);
+
+// Institute Event Images
+const eventImages = Object.values(
+  import.meta.glob(
+    "../../assets/events/*.{jpg,jpeg,png,webp}",
+    {
+      eager: true,
+      import: "default",
+    }
+  )
+);
+
+// Beautiful Campus Images
+const campusImages = Object.values(
+  import.meta.glob(
+    "../../assets/campus/*.{jpg,jpeg,png,webp}",
+    {
+      eager: true,
+      import: "default",
+    }
+  )
+);
 
 export const gallery = [
   {
     id: 1,
-    image: classroom,
-    title: "Modern Classroom",
+    title: "Glance at Our Beautiful Campus",
+    description:
+      "Explore our beautiful campus, modern facilities and learning environment.",
+    category: "Our Campus",
+    cover: campusImages[0],
+    images: campusImages,
   },
   {
     id: 2,
-    image: computerLab,
-    title: "Computer Lab",
+    title: "Institute Events",
+    description: "Special celebrations and memorable experiences.",
+    category: "Events",
+    cover: eventImages[0] || event,
+    images: eventImages.length ? eventImages : [event],
   },
   {
     id: 3,
-    image: englishClass,
-    title: "English Speaking Session",
-  },
-  {
-    id: 4,
-    image: seminar,
-    title: "Student Seminar",
-  },
-  {
-    id: 5,
-    image: award,
-    title: "Award Ceremony",
-  },
-  {
-    id: 6,
-    image: event,
-    title: "Institute Event",
+    title: "Our Special Sessions",
+    description:
+      "Memorable moments from our special learning sessions.",
+    category: "Special Sessions",
+    cover: specialSessionImages[0],
+    images: specialSessionImages,
   },
 ];
